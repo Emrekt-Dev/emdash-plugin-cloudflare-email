@@ -1,0 +1,17 @@
+{
+	"name": "emdash-plugin-cloudflare-email",
+	"version": "0.1.0",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"description": "EmDash's Cloudflare Email provider with a readable name in the admin.",
+	"main": "./src/index.mjs",
+	"exports": {
+		".": "./src/index.mjs",
+		"./plugin": "./src/plugin.mjs"
+	},
+	"peerDependencies": {
+		"@emdash-cms/cloudflare": "^1.8.0",
+		"emdash": "^1.8.0"
+	}
+}
