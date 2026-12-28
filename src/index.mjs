@@ -1,5 +1,5 @@
 export const PLUGIN_ID = "cloudflare-email";
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 export const ADMIN_ENTRY = "emdash-plugin-cloudflare-email/admin";
 export const PAGES = [{ path: "/settings", label: "Cloudflare Email", icon: "settings" }];
 

@@ -80,6 +80,7 @@ function SettingsPage() {
 					type="password"
 					autoComplete="off"
 					description={settings.hasToken ? "A token is saved. Leave empty to keep it." : "A token with the Email Sending permission."}
+					placeholder={settings.hasToken ? "••••••••••••••••" : ""}
 					value={token}
 					onChange={(e) => setToken(e.target.value)}
 				/>
