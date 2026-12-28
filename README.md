@@ -1,8 +1,8 @@
 # Cloudflare Email for EmDash
 
-EmDash's [Cloudflare Email provider](https://github.com/emdash-cms/emdash/blob/main/packages/cloudflare/src/plugins/cloudflare-email.ts), shown as "Cloudflare Email" on the admin's Plugins page instead of "cloudflare-email".
+EmDash's [Cloudflare Email provider](https://github.com/emdash-cms/emdash/blob/main/packages/cloudflare/src/plugins/cloudflare-email.ts), with a settings page in the admin.
 
-The EmDash team wrote the provider, which ships in `@emdash-cms/cloudflare` and does all the sending. This package only adds the name and description.
+Under **Plugins → Cloudflare Email** you can set the From address and name and send a test. A site with a `send_email` binding needs nothing else. Without one, enter a Cloudflare account ID and an API token with the Email Sending permission. The token is stored as plain text in the site's database, so treat database backups as sensitive.
 
 ## Install
 
@@ -16,7 +16,7 @@ In `astro.config.mjs`, use it in place of `cloudflareEmail()`:
 import { cloudflareEmailPlugin } from "emdash-plugin-cloudflare-email";
 
 emdash({
-  plugins: [cloudflareEmailPlugin({ from: { email: "cms@example.com", name: "My Site" } })],
+  plugins: [cloudflareEmailPlugin()], // or pass { from } as a default sender
 });
 ```
 

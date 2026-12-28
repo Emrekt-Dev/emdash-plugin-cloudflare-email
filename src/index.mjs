@@ -1,9 +1,23 @@
-import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
+export const PLUGIN_ID = "cloudflare-email";
+export const VERSION = "0.1.1";
+export const ADMIN_ENTRY = "emdash-plugin-cloudflare-email/admin";
+export const PAGES = [{ path: "/settings", label: "Cloudflare Email", icon: "settings" }];
 
-/** Same options as EmDash's `cloudflareEmail()`. */
-export function cloudflareEmailPlugin(options) {
+/**
+ * Takes the options of EmDash's `cloudflareEmail()`, but `from` is optional:
+ * it can be entered on the plugin's settings page instead.
+ *
+ * @returns {import("emdash").PluginDescriptor}
+ */
+export function cloudflareEmailPlugin(options = {}) {
 	return {
-		...cloudflareEmail(options),
+		id: PLUGIN_ID,
+		displayName: "Cloudflare Email",
+		version: VERSION,
+		format: "native",
 		entrypoint: "emdash-plugin-cloudflare-email/plugin",
+		options,
+		adminEntry: ADMIN_ENTRY,
+		adminPages: PAGES,
 	};
 }
