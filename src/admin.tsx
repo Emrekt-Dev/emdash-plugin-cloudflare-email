@@ -22,6 +22,14 @@ async function call(route: string, body?: unknown): Promise<any> {
 	return json?.data;
 }
 
+// What to say under a token field once one is saved.
+const SAVED_TOKEN: Record<string, string> = {
+	site: "A token is saved and encrypted. Leave empty to keep it.",
+	own: "A token is saved and encrypted. Add EMDASH_ENCRYPTION_KEY to the site to keep the key out of the database. Leave empty to keep it.",
+	plain: "A token is saved but could not be encrypted. Check EMDASH_ENCRYPTION_KEY. Leave empty to keep it.",
+	unreadable: "The saved token cannot be read with this site’s encryption key. Enter it again.",
+};
+
 function SettingsPage() {
 	const [settings, setSettings] = React.useState<any>(null);
 	const [token, setToken] = React.useState("");
@@ -79,7 +87,7 @@ function SettingsPage() {
 					label="API token"
 					type="password"
 					autoComplete="off"
-					description={settings.hasToken ? "A token is saved. Leave empty to keep it." : "A token with the Email Sending permission."}
+					description={SAVED_TOKEN[settings.tokenState] ?? `A token with the Email Sending permission.${settings.siteKey ? "" : " Add EMDASH_ENCRYPTION_KEY to the site to keep the key out of the database."}`}
 					placeholder={settings.hasToken ? "••••••••••••••••" : ""}
 					value={token}
 					onChange={(e) => setToken(e.target.value)}
