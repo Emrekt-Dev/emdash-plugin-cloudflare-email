@@ -4,6 +4,8 @@ EmDash's [Cloudflare Email provider](https://github.com/emdash-cms/emdash/blob/m
 
 Under **Plugins → Cloudflare Email** you can set the From address and name and send a test. A site with a `send_email` binding needs nothing else. Without one, enter a Cloudflare account ID and an API token with the Email Sending permission. The token is never sent back to the browser. It is encrypted in the database (see [Encryption key](#encryption-key)).
 
+Using a coding agent to build your site? Point it at [AGENTS.md](AGENTS.md) (in your project: `node_modules/emdash-plugin-cloudflare-email/AGENTS.md`) for setup instructions.
+
 ## Encryption key
 
 An API token saved here is encrypted in the database with no setup: the plugin makes its own key. That key is in the same database, so anyone who can read all of it, or a full backup, can decrypt the token. To keep the key outside the database, add `EMDASH_ENCRYPTION_KEY` to your site. Make one with:
